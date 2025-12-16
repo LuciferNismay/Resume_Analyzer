@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Career Guidance</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f0f8ff; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .advice-card { background: white; padding: 50px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,123,255,0.15); border-top: 5px solid #28a745; }
+        .candidate-name { font-size: 28px; color: #333; margin-bottom: 10px; }
+        
+        /* Markdown Styling */
+        .content { line-height: 1.8; color: #444; }
+        .content h1, .content h2 { color: #28a745; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; margin-top: 30px; }
+        .content ul { background: #e9f7ef; padding: 20px 40px; border-radius: 8px; border-left: 5px solid #28a745; }
+        .content strong { color: #155724; font-weight: 700; }
+        
+        .back-btn { background: #6c757d; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/" style="text-decoration: none; color: #555; font-weight: bold;">&larr; Dashboard</a>
+        <span>🤖 AI Career Counselor</span>
+    </div>
+
+    <div class="advice-card">
+        <div class="candidate-name">
+            Career Path for: <strong>{{ candidate[1] }}</strong>
+        </div>
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+        
+        <div class="content">
+            {{ advice | safe }} 
+        </div>
+
+        <center>
+            <a href="/" class="back-btn">Back to Home</a>
+        </center>
+    </div>
+</body>
+</html>

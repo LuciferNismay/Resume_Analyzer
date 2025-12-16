@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Manager</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background-color: #f4f4f9; 
+        }
+        
+        h1 { 
+            color: #333; 
+            text-align: center; 
+            margin-bottom: 30px;
+        }
+
+        /* Upload Section Styling */
+        .upload-box { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 10px; 
+            margin-bottom: 40px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            text-align: center; 
+            border: 2px dashed #007bff;
+        }
+        
+        .upload-box h3 { margin-top: 0; color: #555; }
+
+        input[type="text"], input[type="file"] { 
+            padding: 12px; 
+            margin: 10px 0; 
+            width: 60%; 
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        /* Candidate Card Styling */
+        .card { 
+            background: white; 
+            border: 1px solid #ddd; 
+            padding: 20px; 
+            margin-bottom: 15px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .candidate-info strong { font-size: 1.1em; color: #2c3e50; }
+        .candidate-info .meta { font-size: 0.9em; color: #7f8c8d; display: block; margin-top: 5px; }
+
+        /* Button Styling */
+        .actions { display: flex; gap: 10px; }
+        
+        button { 
+            border: none; 
+            padding: 10px 15px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 14px; 
+            font-weight: 500;
+            transition: background 0.3s;
+            color: white;
+        }
+
+        .btn-upload { background-color: #007bff; font-size: 16px; padding: 12px 25px; margin-top: 10px; }
+        .btn-upload:hover { background-color: #0056b3; }
+
+        .btn-analyze { background-color: #007bff; }
+        .btn-analyze:hover { background-color: #0056b3; }
+
+        .btn-career { background-color: #28a745; }
+        .btn-career:hover { background-color: #218838; }
+
+    </style>
+</head>
+<body>
+
+    <h1>🚀 AI Smart Recruiter & Career Guide</h1>
+
+    <div class="upload-box">
+        <h3>📂 Upload New Resume</h3>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Candidate Name (e.g. John Doe)" required>
+            <br>
+            <input type="file" name="resume" accept=".pdf" required>
+            <br>
+            <button type="submit" class="btn-upload">Upload Profile</button>
+        </form>
+    </div>
+
+    <h2>Saved Candidates</h2>
+    
+    {% if not candidates %}
+        <p style="text-align: center; color: gray;">No resumes uploaded yet. Add one above!</p>
+    {% endif %}
+
+    {% for candidate in candidates %}
+    <div class="card">
+        <div class="candidate-info">
+            <strong>{{ candidate[1] }}</strong> 
+            <span class="meta">📄 File: {{ candidate[2] }}</span>
+        </div>
+
+        <div class="actions">
+            <a href="/prepare_analysis/{{ candidate[0] }}">
+                <button class="btn-analyze">📝 Match vs JD</button>
+            </a>
+
+            <a href="/recommend_roles/{{ candidate[0] }}">
+                <button class="btn-career">🔮 Suggest Best Role</button>
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+
+</body>
+</html>
